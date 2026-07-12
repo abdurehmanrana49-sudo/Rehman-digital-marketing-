@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rehman — Rehman Digital Marketing Group</title>
+<meta name="description" content="Digital marketing and brand strategy built specifically for recruiters and recruitment agencies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B1B2B;
+    --navy-2: #12283C;
+    --navy-3: #1B3A54;
+    --gold: #C9A227;
+    --gold-soft: #E4C767;
+    --ivory: #F3EFE6;
+    --ivory-dim: #A9B4BF;
+    --coral: #E8674A;
+    --radius: 2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--ivory);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+  }
+  .rule{
+    height:1px;
+    background:linear-gradient(90deg, var(--gold) 0%, transparent 70%);
+    opacity:0.4;
+    width:100%;
+  }
+
+  /* Monogram */
+  .monogram{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    border:1.5px solid var(--gold);
+    color:var(--gold-soft);
+    font-family:'Fraunces', serif;
+  }
+
+  /* Nav */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,27,43,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(201,162,39,0.15);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1140px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand .monogram{width:36px; height:36px; font-size:16px;}
+  .brand-text{display:flex; flex-direction:column; line-height:1.15;}
+  .brand-text .name{font-family:'Fraunces', serif; font-size:16px; font-weight:600;}
+  .brand-text .sub{font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.08em; color:var(--ivory-dim); text-transform:uppercase;}
+  .nav-links{display:flex; gap:32px; font-size:14px;}
+  .nav-links a{color:var(--ivory-dim); transition:color 0.2s;}
+  .nav-links a:hover{color:var(--gold-soft);}
+  .nav-cta{
+    font-size:13px; padding:9px 18px; border:1px solid var(--gold);
+    color:var(--gold-soft); font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.04em; transition:all 0.2s;
+  }
+  .nav-cta:hover{background:var(--gold); color:var(--navy);}
+  .menu-toggle{display:none; background:none; border:none; color:var(--ivory); font-size:24px; cursor:pointer;}
+
+  /* Hero */
+  .hero{
+    padding:120px 32px 100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    max-width:1140px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(36px, 5vw, 58px);
+    line-height:1.08;
+    margin:20px 0 24px;
+  }
+  .hero h1 em{font-style:italic; color:var(--gold-soft);}
+  .hero p.lede{
+    font-size:17px; color:var(--ivory-dim); max-width:480px; margin-bottom:36px;
+  }
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:14px 28px; font-size:14px;
+    font-family:'IBM Plex Mono', monospace; letter-spacing:0.04em;
+    transition:all 0.2s;
+  }
+  .btn-primary{background:var(--gold); color:var(--navy); border:1px solid var(--gold);}
+  .btn-primary:hover{background:var(--gold-soft); border-color:var(--gold-soft);}
+  .btn-ghost{border:1px solid rgba(243,239,230,0.3); color:var(--ivory);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-soft);}
+
+  .hero-visual{
+    position:relative; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+  }
+  .hero-visual .monogram{
+    width:min(320px, 80%); aspect-ratio:1/1; font-size:clamp(80px,12vw,140px);
+    border-width:1px;
+    animation:spin-in 1.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .hero-visual .ring{
+    position:absolute; border-radius:50%; border:1px solid rgba(201,162,39,0.25);
+  }
+  .ring-1{width:105%; height:105%;}
+  .ring-2{width:118%; height:118%; border-style:dashed; opacity:0.5;}
+  @keyframes spin-in{
+    from{opacity:0; transform:rotate(-90deg) scale(0.7);}
+    to{opacity:1; transform:rotate(0) scale(1);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-visual .monogram{animation:none;}
+  }
+
+  /* Sections generic */
+  section{padding:100px 0;}
+  .section-head{margin-bottom:56px; max-width:600px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,38px); margin-top:14px;}
+  .section-head p{color:var(--ivory-dim); margin-top:14px; font-size:15px;}
+
+  /* About */
+  .about{background:var(--navy-2);}
+  .about-grid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:64px; align-items:start;}
+  .about-avatar{
+    width:100%; aspect-ratio:4/5; border:1px solid rgba(201,162,39,0.3);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .about-avatar .monogram{width:96px; height:96px; font-size:38px;}
+  .about-copy p{color:var(--ivory-dim); margin-bottom:18px; font-size:15.5px;}
+  .about-copy strong{color:var(--ivory); font-weight:600;}
+  .stat-row{display:flex; gap:40px; margin-top:36px; flex-wrap:wrap;}
+  .stat{border-top:1px solid var(--gold); padding-top:10px; min-width:110px;}
+  .stat .num{font-family:'Fraunces', serif; font-size:28px; color:var(--gold-soft);}
+  .stat .lbl{font-size:12px; color:var(--ivory-dim); font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* Services */
+  .services-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:rgba(201,162,39,0.15); border:1px solid rgba(201,162,39,0.15);}
+  .service-card{background:var(--navy); padding:40px; transition:background 0.25s;}
+  .service-card:hover{background:var(--navy-2);}
+  .service-card .idx{font-family:'IBM Plex Mono', monospace; color:var(--coral); font-size:12px; letter-spacing:0.1em;}
+  .service-card h3{font-size:21px; margin:14px 0 12px;}
+  .service-card p{color:var(--ivory-dim); font-size:14.5px;}
+
+  /* Projects */
+  .projects{background:var(--navy-2);}
+  .projects-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .project-card{
+    border:1px solid rgba(201,162,39,0.2); padding:28px; display:flex; flex-direction:column; height:100%;
+    transition:transform 0.25s, border-color 0.25s;
+  }
+  .project-card:hover{transform:translateY(-4px); border-color:var(--gold);}
+  .project-tag{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--gold-soft); text-transform:uppercase; letter-spacing:0.08em;}
+  .project-card h3{font-size:19px; margin:14px 0 10px;}
+  .project-card p{color:var(--ivory-dim); font-size:14px; flex-grow:1;}
+  .project-card .result{margin-top:18px; padding-top:14px; border-top:1px solid rgba(201,162,39,0.15); font-size:13px; color:var(--coral);}
+
+  /* Testimonials */
+  .testimonials-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:32px;}
+  .testimonial{padding:0;}
+  .testimonial .mark{font-family:'Fraunces', serif; font-size:48px; color:var(--gold); line-height:1; opacity:0.6;}
+  .testimonial p{font-size:15px; color:var(--ivory); margin:14px 0 20px; font-style:italic;}
+  .testimonial .who{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ivory-dim);}
+  .testimonial .who b{color:var(--gold-soft); font-style:normal;}
+
+  /* Contact */
+  .contact{background:var(--navy-2); text-align:center;}
+  .contact .section-head{margin:0 auto 40px; text-align:center; max-width:560px;}
+  .contact-links{display:flex; justify-content:center; gap:40px; flex-wrap:wrap; margin-top:44px;}
+  .contact-link{border:1px solid rgba(201,162,39,0.3); padding:20px 32px; min-width:200px;}
+  .contact-link .eyebrow{margin-bottom:8px;}
+  .contact-link .val{font-family:'Fraunces', serif; font-size:17px; color:var(--ivory);}
+
+  footer{
+    padding:40px 32px; border-top:1px solid rgba(201,162,39,0.15);
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+  }
+  footer .monogram{width:30px; height:30px; font-size:13px;}
+  footer .foot-left{display:flex; align-items:center; gap:12px;}
+  footer .copy{font-size:12px; color:var(--ivory-dim); font-family:'IBM Plex Mono', monospace;}
+  footer .foot-links{display:flex; gap:24px; font-size:13px; color:var(--ivory-dim);}
+  footer .foot-links a:hover{color:var(--gold-soft);}
+
+  @media (max-width: 860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1; max-width:280px; margin:0 auto;}
+    .about-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr;}
+    .projects-grid{grid-template-columns:1fr;}
+    .testimonials-grid{grid-template-columns:1fr; gap:44px;}
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">
+      <div class="monogram">R</div>
+      <div class="brand-text">
+        <span class="name">Rehman</span>
+        <span class="sub">Digital Marketing Group</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Work</a>
+      <a href="#testimonials">Clients</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Digital marketing for recruiters</span>
+      <h1>Content and campaigns built for <em>recruitment agencies</em> that want to be found.</h1>
+      <p class="lede">I help staffing firms and recruiters turn LinkedIn, WhatsApp and Instagram into a real pipeline — employer branding, candidate campaigns, and content that actually books calls.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-primary">Start a project</a>
+        <a href="#projects" class="btn btn-ghost">See the work</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ring ring-2"></div>
+      <div class="ring ring-1"></div>
+      <div class="monogram">R</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-avatar">
+        <div class="monogram">R</div>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">About</span>
+        <h2>A specialist niche, on purpose.</h2>
+        <p>Most agencies try to speak to everyone. <strong>Rehman Digital Marketing Group</strong> works with one audience: recruiters and recruitment agencies who need a steady stream of candidates and clients without hiring an in-house marketing team.</p>
+        <p>That focus means every campaign, post, and funnel is built around how staffing firms actually win business — job-ad content that converts, employer-brand stories, and outreach that respects how recruiters already work.</p>
+        <div class="stat-row">
+          <div class="stat"><div class="num">Recruiters</div><div class="lbl">Primary focus</div></div>
+          <div class="stat"><div class="num">LinkedIn</div><div class="lbl">Core channel</div></div>
+          <div class="stat"><div class="num">End-to-end</div><div class="lbl">Brand to campaign</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Services</span>
+      <h2>What I do</h2>
+      <p>Focused offerings, built specifically for how recruitment agencies find candidates and win clients.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="idx">01</span>
+        <h3>Employer Branding</h3>
+        <p>Logo, visual identity, and messaging that make a staffing firm look like the obvious choice — for clients and candidates alike.</p>
+      </div>
+      <div class="service-card">
+        <span class="idx">02</span>
+        <h3>LinkedIn Campaigns</h3>
+        <p>Job-post creative, thought-leadership content, and outreach sequences designed for recruiters' actual sales cycle.</p>
+      </div>
+      <div class="service-card">
+        <span class="idx">03</span>
+        <h3>Candidate Funnels</h3>
+        <p>WhatsApp and Instagram Story campaigns that turn passive scrollers into applicants, tracked from click to placement.</p>
+      </div>
+      <div class="service-card">
+        <span class="idx">04</span>
+        <h3>Social Media Management</h3>
+        <p>Ongoing content calendars, graphics, and posting so the agency stays visible between active hiring pushes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Selected work</span>
+      <h2>Recent projects</h2>
+      <p>A sample of recent brand and campaign work. Swap these for your real case studies and metrics.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag">Brand Identity</span>
+        <h3>Staffing Firm Rebrand</h3>
+        <p>Full visual identity — logo system, color palette, and templates — for a boutique staffing agency entering a new market.</p>
+        <div class="result">Result: consistent brand across 6 platforms</div>
+      </div>
+      <div class="project-card">
+        <span class="project-tag">LinkedIn Campaign</span>
+        <h3>Candidate Pipeline Drive</h3>
+        <p>A 4-week LinkedIn content sprint built around live job openings, paired with recruiter outreach messaging.</p>
+        <div class="result">Result: qualified applicant increase</div>
+      </div>
+      <div class="project-card">
+        <span class="project-tag">Story Ads</span>
+        <h3>WhatsApp &amp; IG Story Series</h3>
+        <p>Vertical story creative (1080×1920) for a placement drive, designed for quick sharing across recruiter networks.</p>
+        <div class="result">Result: higher share and reply rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Clients</span>
+      <h2>What agencies say</h2>
+      <p>Replace with real client quotes once you have them.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="mark">"</div>
+        <p>Finally a marketer who understood how recruiters actually work — the content matched our sales cycle exactly.</p>
+        <div class="who"><b>Client Name</b> · Staffing Agency</div>
+      </div>
+      <div class="testimonial">
+        <div class="mark">"</div>
+        <p>Our LinkedIn presence went from silent to being the first thing candidates mention when they apply.</p>
+        <div class="who"><b>Client Name</b> · Recruitment Firm</div>
+      </div>
+      <div class="testimonial">
+        <div class="mark">"</div>
+        <p>The rebrand made us look like a firm three times our size, and the leads followed.</p>
+        <div class="who"><b>Client Name</b> · Boutique Agency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Let's build your pipeline.</h2>
+      <p>Reach out for a free audit of your current recruiter marketing — email, WhatsApp, or LinkedIn.</p>
+    </div>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:hello@rehmandigitalmarketing.com">
+        <div class="eyebrow">Email</div>
+        <div class="val">hello@rehmandigitalmarketing.com</div>
+      </a>
+      <a class="contact-link" href="https://wa.me/00000000000">
+        <div class="eyebrow">WhatsApp</div>
+        <div class="val">+00 000 000 0000</div>
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/yourprofile">
+        <div class="eyebrow">LinkedIn</div>
+        <div class="val">/in/yourprofile</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-left">
+    <div class="monogram">R</div>
+    <span class="copy">© 2026 Rehman Digital Marketing Group</span>
+  </div>
+  <div class="foot-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
